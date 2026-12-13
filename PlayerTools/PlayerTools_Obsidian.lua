@@ -15678,8 +15678,14 @@ local ok, err = pcall(function()
 				pcall(getgenv().SB2JoinedUserRecently)
 				return
 			end
+			-- Only on the owner's own farming accounts. Friends (and Lite users) keep whatever they set.
+			local FARM_ACCOUNTS = {
+			}
 			local bootAt = os.clock()
 			local userOff, lastVal, ourSetAt = {}, {}, {}
+			if not FARM_ACCOUNTS[LocalPlayer.UserId] then
+				userOff.AutoFloorDodge = true -- never switched on for them; their own setting stands
+			end
 			-- Got here with Join user (note written in the last 3 minutes): you're visiting someone,
 			-- not farming, so leave Auto floor dodge as it is for this server.
 			if type(getgenv().SB2JoinedUserRecently) == 'function' and getgenv().SB2JoinedUserRecently() then
