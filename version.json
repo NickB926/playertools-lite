@@ -1,5 +1,5 @@
 {
-    "version":  "1.0.64",
+    "version":  "1.0.65",
     "message":  "Fix: main updater pointed at Lite; Lite load string on a shared install only turns the whitelist off for that account",
     "files":  [
                   "PlayerTools/Ataraxia.iy",
@@ -113,5 +113,5 @@
                   "PlayerTools/_no_whitelist",
                   "PlayerTools/version.json"
               ],
-    "build":  "20261213192926"
+    "build":  "20261213211625"
 }
